@@ -326,15 +326,16 @@ database and MinIO bucket first, then captures:
 1. projects list
 2. reports list
 3. members management with a six-person team
-4. live voice-note recording state
+4. the capture controls and live voice-note recording state
 5. finalized report issues with placed photos
 6. finalized report detailed sections and unplaced photos
 7. generated PDF preview
 8. usage history with limits, OpenAI/Groq model mix, and recent events
 9. finalized-report review discussion with member comments
 
-The ninth capture is included in the iOS App Store inventory. The checked-in
-Play Store phone set remains curated to eight images.
+The Play Store set keeps eight captures per Android form factor. It uses the
+capture controls, report issues, PDF preview, voice recorder, report review,
+projects, report history, and report photos.
 
 Run against the local fixture stack and a screenshot-mode Metro bundle:
 

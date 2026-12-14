@@ -140,14 +140,12 @@ tags:
     visible:
       id: 'input-note'
     timeout: 30000
-- extendedWaitUntil:
-    visible: 'Access path follow-up'
-    timeout: 30000
 - assertVisible:
     id: 'screen-header-controls'
 - assertVisible:
     id: 'screen-header-title-row'
 - assertVisible: 'Site Visit #4'
+- takeScreenshot: 04_capture_options
 - tapOn:
     id: 'btn-record-start'
 - extendedWaitUntil:

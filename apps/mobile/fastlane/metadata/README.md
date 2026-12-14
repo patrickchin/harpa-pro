@@ -11,6 +11,11 @@ Fastlane paths. Run lanes from the repo root with `bundle exec fastlane ...`.
   `metadata/android/en-US/changelogs/default.txt`.
 - iOS category is set in `Fastfile` as primary `Business` and secondary
   `Productivity`.
+- In Play Console, use the `Business` category and the `Business` and
+  `Productivity` tags. The public support email is `patrick@harpapro.com`
+  and the website is `https://harpapro.com/reports`.
+- Use the same Play listing copy for English (United Kingdom) and
+  English (United States). The United Kingdom locale is the default.
 
 ## Screenshots
 

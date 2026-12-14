@@ -98,6 +98,7 @@ test('every sitemap page has unique metadata and an accurate production identity
         applicationCategory: 'BusinessApplication',
         downloadUrl: expect.arrayContaining([
           'https://apps.apple.com/us/app/harpa-pro/id6776759817',
+          'https://play.google.com/store/apps/details?id=com.harpa.pro',
           expect.stringMatching(/\.apk$/),
         ]),
       });
@@ -111,7 +112,7 @@ test('every sitemap page has unique metadata and an accurate production identity
         const answer = (await page.locator('#faq dd').nth(index).textContent())!;
         expect(question.acceptedAnswer.text).toBe(answer.replace(/\s+/g, ' ').trim());
       }
-      await expect(page.locator('#faq')).toContainText('closed Google Play test');
+      await expect(page.locator('#faq')).toContainText('Google Play for Android');
       await expect(page.locator('main')).toContainText('check, edit, and share');
       await expect(page.locator('main')).toContainText('for foremen and site supervisors');
       await expect(page.locator('#faq details')).toHaveCount(0);

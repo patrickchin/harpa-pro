@@ -95,6 +95,15 @@ const config: ExpoConfig = {
   },
   android: {
     package: BUNDLE_ID,
+    // The system picker grants access to the selected photos. Camera-roll
+    // saves only use the media-library write path.
+    blockedPermissions: [
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.READ_MEDIA_AUDIO',
+      'android.permission.READ_MEDIA_IMAGES',
+      'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+    ],
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
       backgroundColor: '#e55d22',
@@ -149,6 +158,7 @@ const config: ExpoConfig = {
         savePhotosPermission:
           'Allow Harpa Pro to save captured site photos to your camera roll.',
         isAccessMediaLocationEnabled: false,
+        granularPermissions: [],
       },
     ],
     'expo-image',

@@ -10,6 +10,12 @@ in the repository's Git history and tags.
 
 ## [Unreleased]
 
+## [0.1.68] - 2026-12-14
+
+### Fixed
+
+- Open the Android photo picker without asking for access to the full library.
+
 ## [0.1.67] - 2026-11-28
 
 ### Added

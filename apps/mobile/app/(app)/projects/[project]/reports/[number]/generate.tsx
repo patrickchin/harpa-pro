@@ -633,9 +633,6 @@ export default function GenerateReportRoute() {
         switch (outcome.kind) {
           case 'unavailable':
             return;
-          case 'permission-denied':
-            syncError = 'Photo library access was denied. Enable it in Settings to attach images.';
-            return;
           case 'cancelled':
           case 'empty':
             return;

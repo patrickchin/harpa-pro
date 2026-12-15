@@ -60,7 +60,7 @@ lives at `/reports/confirm` and is excluded from search. Its result is
 announced through a `role="status"` region. Failed or expired links point to
 `/reports`, the App Store, and support email because no page has a signup form.
 The [download page](../../docs/v4/design-reports-download.md) links to the
-App Store, Google Play's closed test, and a signed universal Android APK.
+App Store, the public Google Play listing, and a signed universal Android APK.
 App content
 collections are `reportsDocs`, `reportsFeatures`, `reportsFaq`, and
 `reportsRoadmap`. Mobile, API, and dashboard workspace names are unchanged.

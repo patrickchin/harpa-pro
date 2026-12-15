@@ -256,6 +256,12 @@ Play Store:
 - Keep the Play Data safety account-deletion URL set to
   `https://harpapro.com/reports/account-deletion`.
 - Enable Play App Signing before the first production release.
+- Inspect the signed Android bundle's manifest before uploading a release.
+  Gallery attachment uses Android's system picker and the bundle must omit
+  `READ_MEDIA_IMAGES` and `READ_MEDIA_VIDEO`. When correcting a Play
+  permission rejection, replace affected bundles across production and
+  active test tracks. See
+  [Google Play's photo and video permissions policy](https://support.google.com/googleplay/android-developer/answer/14115180).
 
 ### Screenshot setup
 

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../src/lib/reports/links';
 
 const SKIP_LINK_ROUTES = [
   '/',
@@ -55,18 +56,25 @@ test('voice demo decorative controls are not focusable; real controls work', asy
   await expect(demo.getByRole('button', { name: 'Reports' })).toBeVisible({ timeout: 10_000 });
 });
 
-test('App Store badge links meet the minimum size in the hero and closing CTA', async ({ page }) => {
+test('store badges sit side by side in the hero and closing CTA', async ({ page }) => {
   await page.goto('/reports');
 
-  const badges = page.getByRole('link', { name: 'Download on the App Store' });
-  await expect(badges).toHaveCount(2);
-  await expect(page.locator('#top [data-app-store-badge]')).toHaveCount(1);
-  await expect(page.locator('[data-closing-cta] [data-app-store-badge]')).toHaveCount(1);
-  for (const badge of await badges.all()) {
-    await expect(badge).toHaveAttribute('href', 'https://apps.apple.com/us/app/harpa-pro/id6776759817');
-    const box = (await badge.locator('img').boundingBox())!;
-    // Apple's marketing guidelines: the badge is at least 40px tall.
-    expect(box.height).toBeGreaterThanOrEqual(40);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const selector of ['#top', '[data-closing-cta]']) {
+      const section = page.locator(selector);
+      const appStore = section.getByRole('link', { name: 'Download on the App Store' });
+      const googlePlay = section.getByRole('link', { name: 'Get it on Google Play' });
+      await expect(appStore).toHaveAttribute('href', APP_STORE_URL);
+      await expect(googlePlay).toHaveAttribute('href', GOOGLE_PLAY_URL);
+
+      const appleBox = (await appStore.boundingBox())!;
+      const googleBox = (await googlePlay.boundingBox())!;
+      expect(appleBox.height).toBeGreaterThanOrEqual(40);
+      expect(googleBox.height).toBeGreaterThanOrEqual(40);
+      expect(googleBox.x).toBeGreaterThan(appleBox.x + appleBox.width);
+      expect(Math.abs(googleBox.y - appleBox.y)).toBeLessThanOrEqual(1);
+    }
   }
 });
 

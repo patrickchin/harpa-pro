@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import googlePlayBadge from "../../assets/reports/google-play-badge.png";
+import { GOOGLE_PLAY_URL } from "../../lib/reports/links";
+import AppStoreBadge from "./AppStoreBadge.astro";
+
+interface Props {
+  eager?: boolean;
+}
+
+const { eager = false } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-4">
+  <AppStoreBadge size="md" eager={eager} />
+  <a
+    href={GOOGLE_PLAY_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="ring-focus inline-flex h-10 w-[136px] shrink-0 items-center justify-center rounded-[8px]"
+  >
+    {/* Render the original transparent padding around the 40px badge art. */}
+    <Image
+      src={googlePlayBadge}
+      alt="Get it on Google Play"
+      width={310}
+      height={120}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      class="pointer-events-none h-[60px] w-auto max-w-none shrink-0"
+    />
+  </a>
+</div>

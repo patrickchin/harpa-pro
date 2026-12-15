@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { APP_STORE_URL } from '../src/lib/reports/links';
+import { ANDROID_APK_VERSION, APP_STORE_URL } from '../src/lib/reports/links';
 import { sectionForPath } from '../src/lib/site/sections';
 
 const REQUIRED_ROUTES = [
@@ -25,6 +25,8 @@ test('links to the App Store, Google Play, and signed APK', async ({ page }) => 
     .toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=com.harpa.pro');
   await expect(main.getByRole('link', { name: 'Download APK' })).toHaveAttribute('href',
     /^https:\/\/github\.com\/patrickchin\/harpa-pro\/releases\/download\/android-apk-v([\d.]+)\/Harpa-Pro-\1\.apk$/);
+  await expect(main.getByRole('link', { name: 'Download APK' }))
+    .toHaveAccessibleDescription(`APK version ${ANDROID_APK_VERSION}`);
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await expect(main.getByRole('link', { name: 'Download APK' })).toBeVisible();

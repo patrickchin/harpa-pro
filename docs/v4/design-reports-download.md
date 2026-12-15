@@ -11,6 +11,10 @@ download with its version and direct existing Play installs to Play for
 updates. Link the reporting navigation to the page, include it in the
 sitemap, and update the availability FAQ.
 
+On `/reports`, place the official App Store and Google Play badges together
+in the hero and final download section. Both link directly to their public
+store listings. Keep the versioned APK on `/reports/download`.
+
 ## Publishing the APK
 
 Build the installable APK with the Android `production-apk` EAS profile.

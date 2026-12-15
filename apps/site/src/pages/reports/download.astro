@@ -8,14 +8,14 @@ import Layout from "../../layouts/Layout.astro";
 import {
   ANDROID_APK_URL,
   ANDROID_APK_VERSION,
-  PLAY_CLOSED_TEST_URL,
+  GOOGLE_PLAY_URL,
 } from "../../lib/reports/links";
 ---
 
 <Layout
   section="reports"
   title="Download Harpa Pro"
-  description="Get Harpa Pro for iPhone or Android. Download from the App Store, join the Google Play test, or install the signed Android APK."
+  description="Get Harpa Pro from the App Store or Google Play, or install the signed Android APK."
 >
   <div class="download-page flex min-h-dvh flex-col bg-background text-ink">
     <Header section="reports" />
@@ -42,29 +42,29 @@ import {
           <section aria-labelledby="download-android" class="space-y-4">
             <h2 id="download-android" class="text-2xl font-semibold">Android</h2>
             <p class="max-w-prose leading-relaxed">
-              Install the signed APK directly. If you’ve joined the closed
-              test, use Google Play to install or update the app.
+              Get the app and updates on Google Play. You can also install
+              the signed APK directly.
             </p>
             <div class="flex flex-wrap items-start gap-x-5 gap-y-2">
-              <div class="space-y-2">
-                <Button
+              <Button
+                href={GOOGLE_PLAY_URL}
+                size="touch"
+                variant="accent"
+                elevated={false}
+                icon="download"
+              >
+                Get it on Google Play
+              </Button>
+              <div>
+                <a
                   href={ANDROID_APK_URL}
-                  size="touch"
-                  variant="accent"
-                  elevated={false}
-                  icon="download"
                   aria-describedby="apk-version"
+                  class="ring-focus inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4 hover:text-accent-ink"
                 >
                   Download APK
-                </Button>
+                </a>
                 <p id="apk-version">APK version {ANDROID_APK_VERSION}</p>
               </div>
-              <a
-                href={PLAY_CLOSED_TEST_URL}
-                class="ring-focus inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4 hover:text-accent-ink"
-              >
-                Join Google Play test
-              </a>
             </div>
           </section>
         </div>

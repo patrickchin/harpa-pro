@@ -2,7 +2,7 @@
  * `pickAndEnqueueGalleryImages` — single entry point for the gallery
  * attachment sheet.
  *
- *   request permission → launchImageLibraryAsync (multi-select) →
+ *   launchImageLibraryAsync (system picker, multi-select) →
  *   enqueueCameraUris → return per-URI settlement
  *
  * The route caller drives the user-facing error surface (the report
@@ -20,7 +20,6 @@ import { isPhotoLibraryPickingEnabled } from './photo-library-policy';
 
 export type PickAndEnqueueOutcome =
   | { kind: 'unavailable' }
-  | { kind: 'permission-denied' }
   | { kind: 'cancelled' }
   | { kind: 'empty' }
   | {
@@ -59,14 +58,8 @@ export async function pickAndEnqueueGalleryImages(
   }
 
   const ImagePicker = await import('expo-image-picker');
-  const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!perm.granted) {
-    return { kind: 'permission-denied' };
-  }
   const result = await ImagePicker.launchImageLibraryAsync({
-    mediaTypes:
-      (ImagePicker as { MediaType?: { Images: 'images' } }).MediaType?.Images ??
-      'images',
+    mediaTypes: 'images',
     allowsMultipleSelection: true,
     quality: 1,
   });

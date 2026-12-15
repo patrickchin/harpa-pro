@@ -5,12 +5,11 @@ Pro. The page uses the existing reporting header, footer, colours, and type.
 Use a two-column layout with the title beside the platform choices on desktop.
 Stack the title and choices in reading order on smaller screens.
 
-The iPhone option uses the official App Store badge. Android has a Google Play
-opt-in link for the existing closed Alpha track and a direct APK download.
-Explain who can use the Play link, label the direct download with its version,
-and direct existing Play installs to Play for updates. Link the reporting
-navigation to the page, include it in the sitemap, and update the availability
-FAQ.
+The iPhone option uses the official App Store badge. Android links to the
+public Google Play listing and offers a direct APK download. Label the direct
+download with its version and direct existing Play installs to Play for
+updates. Link the reporting navigation to the page, include it in the
+sitemap, and update the availability FAQ.
 
 ## Publishing the APK
 

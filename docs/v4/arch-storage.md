@@ -159,20 +159,19 @@ when both lanes are empty, and gracefully no-ops when no
 The attachment sheet on the report Notes tab is platform-aware:
 
 - **Android photo library** → routed to `pickAndEnqueueGalleryImages` in
-  `apps/mobile/lib/camera/pick-and-enqueue-gallery-images.ts`. It
-  requests `MediaLibraryPermissions`, launches
-  `ImagePicker.launchImageLibraryAsync({ allowsMultipleSelection })`,
-  and pipes the chosen URIs through the same `enqueueCameraUris`
-  entry point the camera flow uses. The helper returns a discriminated
-  union (`unavailable` / `permission-denied` / `cancelled` / `empty` /
-  `enqueued`) so the route can surface the upload-error banner without
-  duplicating copy.
+  `apps/mobile/lib/camera/pick-and-enqueue-gallery-images.ts`.
+  Expo Image Picker opens the Android system picker for multiple images.
+  Android grants access to the selected files without a separate
+  library permission prompt. The helper passes their URIs through
+  `enqueueCameraUris`, the same entry point used by camera capture.
 - **iOS** → camera capture only. Photo-library picking is intentionally
   hidden; the shared platform policy also returns before importing or
   calling `expo-image-picker`.
 
 Camera capture and in-app previews of already-uploaded photos remain
-available on both platforms. Avatar UI is absent on both platforms;
+available on both platforms. The optional camera-roll save uses the
+media-library add-only path. Android builds block media read permissions
+in the final manifest. Avatar UI is absent on both platforms;
 the avatar API/storage scope remains compatible but has no mobile entry
 point. See
 [`design-ios-photo-library-disablement.md`](design-ios-photo-library-disablement.md).

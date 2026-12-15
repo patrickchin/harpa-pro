@@ -2,8 +2,7 @@
  * pickAndEnqueueGalleryImages — gallery attachment-sheet contract.
  *
  * Drives the real `expo-image-picker` mock from `vitest.setup.ts` and
- * a spy `enqueueCameraUris`. Covers the four observable outcomes:
- * permission-denied / cancelled / empty / enqueued.
+ * a spy `enqueueCameraUris`. Covers the system picker and its outcomes.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as ImagePicker from 'expo-image-picker';
@@ -17,26 +16,12 @@ vi.mock('./photo-library-policy', () => ({
   isPhotoLibraryPickingEnabled: () => photoLibraryPolicyMock.enabled,
 }));
 
-const PERM_DENIED = {
-  granted: false,
-  canAskAgain: false,
-  status: 'denied',
-};
-const PERM_GRANTED = {
-  granted: true,
-  canAskAgain: true,
-  status: 'granted',
-};
-
 const fakeFile = { id: 'fil_1' } as unknown as UploadResult['file'];
 
 describe('pickAndEnqueueGalleryImages', () => {
   beforeEach(() => {
     photoLibraryPolicyMock.enabled = true;
     vi.clearAllMocks();
-    vi.mocked(ImagePicker.requestMediaLibraryPermissionsAsync).mockResolvedValue(
-      PERM_GRANTED as never,
-    );
     vi.mocked(ImagePicker.launchImageLibraryAsync).mockResolvedValue({
       canceled: false,
       assets: [
@@ -80,21 +65,6 @@ describe('pickAndEnqueueGalleryImages', () => {
     expect(ImagePicker.launchImageLibraryAsync).not.toHaveBeenCalled();
   });
 
-  it('returns permission-denied without launching the picker', async () => {
-    vi.mocked(
-      ImagePicker.requestMediaLibraryPermissionsAsync,
-    ).mockResolvedValueOnce(PERM_DENIED as never);
-    const enqueue = vi.fn();
-    const outcome = await pickAndEnqueueGalleryImages({
-      reportId: 'rpt_1',
-      projectId: 'prj-test1234',
-      enqueueCameraUris: enqueue,
-    });
-    expect(outcome.kind).toBe('permission-denied');
-    expect(enqueue).not.toHaveBeenCalled();
-    expect(ImagePicker.launchImageLibraryAsync).not.toHaveBeenCalled();
-  });
-
   it('returns cancelled when the user cancels the picker', async () => {
     vi.mocked(ImagePicker.launchImageLibraryAsync).mockResolvedValueOnce({
       canceled: true,
@@ -125,7 +95,7 @@ describe('pickAndEnqueueGalleryImages', () => {
     expect(enqueue).not.toHaveBeenCalled();
   });
 
-  it('enqueues every selected URI and forwards the settlement', async () => {
+  it('opens the system picker without a library permission request and enqueues the selected photos', async () => {
     const settlement: PromiseSettledResult<UploadResult>[] = [
       { status: 'fulfilled', value: { file: fakeFile } },
       { status: 'rejected', reason: new Error('boom') },
@@ -135,6 +105,12 @@ describe('pickAndEnqueueGalleryImages', () => {
       reportId: 'rpt_1',
       projectId: 'prj-test1234',
       enqueueCameraUris: enqueue,
+    });
+    expect(ImagePicker.requestMediaLibraryPermissionsAsync).not.toHaveBeenCalled();
+    expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledWith({
+      mediaTypes: 'images',
+      allowsMultipleSelection: true,
+      quality: 1,
     });
     expect(enqueue).toHaveBeenCalledWith(
       ['file:///tmp/a.jpg', 'file:///tmp/b.jpg'],

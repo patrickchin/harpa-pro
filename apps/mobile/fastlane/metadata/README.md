@@ -11,6 +11,11 @@ Fastlane paths. Run lanes from the repo root with `bundle exec fastlane ...`.
   `metadata/android/en-US/changelogs/default.txt`.
 - iOS category is set in `Fastfile` as primary `Business` and secondary
   `Productivity`.
+- In Play Console, use the `Business` category and the `Business` and
+  `Productivity` tags. Set the website to `https://harpapro.com/reports` and
+  manage the public support address in Play Console.
+- Use the same Play listing copy for English (United Kingdom) and
+  English (United States). The United Kingdom locale is the default.
 
 ## Screenshots
 
@@ -30,15 +35,14 @@ apps/mobile/fastlane/screenshots/en-US/
   09_report_review.png
 
 apps/mobile/fastlane/metadata/android/en-US/images/
-  phoneScreenshots/01_projects_list.png
-  phoneScreenshots/02_reports_list.png
-  phoneScreenshots/03_members_team.png
-  phoneScreenshots/04_voice_recording.png
-  phoneScreenshots/05_final_report_issues.png
-  phoneScreenshots/06_final_report_sections_unplaced.png
-  phoneScreenshots/07_pdf_preview.png
-  phoneScreenshots/08_usage.png
+  phoneScreenshots/
+  sevenInchScreenshots/
+  tenInchScreenshots/
 ```
+
+Each Android folder contains eight images. The numbered filenames set the
+display order, starting with the capture controls, report issues and PDF
+preview.
 
 Capture screenshots from a real v4 build using production-like data. Do not use
 fixture-only copy, private customer data, API keys, emails, phone numbers, or

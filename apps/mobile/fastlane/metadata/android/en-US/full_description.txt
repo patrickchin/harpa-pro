@@ -1,16 +1,10 @@
-Harpa Pro helps construction foremen and site supervisors turn jobsite captures into clean daily reports.
+Harpa Pro helps construction site teams turn field notes into daily reports they can review, share, and find later.
 
-Capture the day
-- Add voice notes while walking the site.
-- Attach photos and field updates to the right project.
-- Keep context organized under each job.
+Capture updates on site
+Record a voice note, take a photo, choose photos from your device, or add a text note. Keep each update with the report for the right project.
 
-Generate and review
-- Turn notes, photos, and voice updates into a structured daily site report.
-- Review the draft before anything is shared.
-- Export a clean PDF for your office, client, or team.
+Draft and review the report
+Use AI to turn your updates into a structured draft. Review site conditions, crews, materials, issues, and next steps. Edit the details before finalizing the report.
 
-Built for construction pace
-- Designed for hands-busy field updates.
-- Project-based history keeps reports easy to find.
-- Focused on US residential and light-commercial construction teams during early access.
+Share a PDF and keep a project record
+Export finalized reports as PDFs for clients, subcontractors, or the office. Project members can discuss finalized reports in the app and find past reports by project.

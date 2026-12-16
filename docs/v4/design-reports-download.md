@@ -5,15 +5,14 @@ Pro. The page uses the existing reporting header, footer, colours, and type.
 Use a two-column layout with the title beside the platform choices on desktop.
 Stack the title and choices in reading order on smaller screens.
 
-The iPhone option uses the official App Store badge. Android links to the
-public Google Play listing and offers a direct APK download. Label the direct
-download with its version and direct existing Play installs to Play for
-updates. Link the reporting navigation to the page, include it in the
-sitemap, and update the availability FAQ.
+Show the official App Store and Google Play badges side by side, with the
+signed Android APK link and version underneath. Link both badges to their
+public store listings. Link the reporting navigation to the page, include it
+in the sitemap, and update the availability FAQ.
 
-On `/reports`, place the official App Store and Google Play badges together
-in the hero and final download section. Both link directly to their public
-store listings. Keep the versioned APK on `/reports/download`.
+On `/reports`, place the same store badges in the hero and final download
+section. The store badges are the hero's download actions. The workflow
+section follows in the page's reading order.
 
 ## Publishing the APK
 

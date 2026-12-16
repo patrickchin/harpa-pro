@@ -1,7 +1,6 @@
 ---
 import VoiceDemo from "./VoiceDemo.tsx";
 import StoreBadges from "./StoreBadges.astro";
-import Button from "../primitives/Button.astro";
 ---
 
 <section id="top" class="border-b border-hairline">
@@ -20,17 +19,8 @@ import Button from "../primitives/Button.astro";
         Pro turns those updates into a structured daily report draft that you
         check, edit, and share as a PDF.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-4">
+      <div class="mt-8">
         <StoreBadges eager />
-        <Button
-          href="#how"
-          variant="secondary"
-          size="lg"
-          icon="arrow-right"
-          iconPosition="end"
-        >
-          See the workflow
-        </Button>
       </div>
     </div>
 

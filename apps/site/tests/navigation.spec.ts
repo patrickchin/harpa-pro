@@ -15,21 +15,29 @@ const REQUIRED_ROUTES = [
 ] as const;
 
 test('links to the App Store, Google Play, and signed APK', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/reports');
   await page.locator('nav[aria-label="Primary"]').getByRole('link', { name: 'Get the app', exact: true }).click();
   await expect(page).toHaveURL(/\/reports\/download$/);
   const main = page.locator('main');
   await expect(main.getByRole('heading', { level: 1, name: 'Download Harpa Pro' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'Download on the App Store' })).toHaveAttribute('href', APP_STORE_URL);
-  await expect(main.getByRole('link', { name: 'Get it on Google Play' }))
+  const appStore = main.getByRole('link', { name: 'Download on the App Store' });
+  const googlePlay = main.getByRole('link', { name: 'Get it on Google Play' });
+  const apk = main.getByRole('link', { name: 'Download APK' });
+  await expect(appStore).toHaveAttribute('href', APP_STORE_URL);
+  await expect(googlePlay)
     .toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=com.harpa.pro');
-  await expect(main.getByRole('link', { name: 'Download APK' })).toHaveAttribute('href',
+  await expect(apk).toHaveAttribute('href',
     /^https:\/\/github\.com\/patrickchin\/harpa-pro\/releases\/download\/android-apk-v([\d.]+)\/Harpa-Pro-\1\.apk$/);
-  await expect(main.getByRole('link', { name: 'Download APK' }))
-    .toHaveAccessibleDescription(`APK version ${ANDROID_APK_VERSION}`);
-  for (const width of [320, 390, 768]) {
+  await expect(apk).toHaveAccessibleDescription(`APK version ${ANDROID_APK_VERSION}`);
+  for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
-    await expect(main.getByRole('link', { name: 'Download APK' })).toBeVisible();
+    const appleBox = (await appStore.boundingBox())!;
+    const googleBox = (await googlePlay.boundingBox())!;
+    const apkBox = (await apk.boundingBox())!;
+    expect(googleBox.x).toBeGreaterThan(appleBox.x + appleBox.width);
+    expect(Math.abs(googleBox.y - appleBox.y)).toBeLessThanOrEqual(1);
+    expect(apkBox.y).toBeGreaterThan(Math.max(appleBox.y + appleBox.height, googleBox.y + googleBox.height));
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
@@ -43,6 +51,7 @@ test('separates procurement from site reporting', async ({ page }) => {
       name: 'Daily site reports from voice notes, photos, and text',
     }),
   ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See the workflow', exact: true })).toHaveCount(0);
   await expect(page.locator('[data-voice-demo]')).toBeVisible();
   await expect(
     page.getByRole('heading', { level: 2, name: 'From site update to daily report' }),
